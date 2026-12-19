@@ -181,26 +181,6 @@ sleep 3
 
 echo "Done..."
 
-echo "Adding Earlyoom for Memory Management..."
-
-sleep 2
-
-sudo apt install earlyoom
-
-sleep 2
-
-systemctl enable --now earlyoom
-
-sleep 2
-
-systemctl start earlyoom
-
-sleep 3
-
-echo "Done..."
-
-sleep 4
-
 echo "Printer-driver..."
 
 sudo apt  install printer-driver-gutenprint
