@@ -1,4 +1,8 @@
 #!/bin/bash
+LOGFILE="/var/log/install-script.log"
+
+echo "=== Install started at $(date) ===" >> "$LOGFILE"
+export DEBIAN_FRONTEND=noninteractive
 
 echo "Debian13 Custom Script"
 
@@ -53,8 +57,6 @@ echo "aliases done..."
 sleep 2
 
 echo "Updating system"
-
-export DEBIAN_FRONTEND=noninteractive
 
 sudo apt update && sudo apt upgrade
 
@@ -236,6 +238,8 @@ echo "Installing kernel and drivers from backports"
 sudo apt install -t trixie-backports mesa-vulkan-drivers libglx-mesa0 libgl1-mesa-dri
 sudo apt install -t trixie-backports mesa-opencl-icd mesa-va-drivers mesa-vdpau-drivers
 sudo apt install -t trixie-backports linux-image-amd64
+
+echo "=== Setup done at $(date) ===" >> "$LOGFILE"
 
 echo "Done..."
 
