@@ -8,6 +8,7 @@ gnome() {
         mutter \
         gnome-session \
         nautilus \
+        git \
         wget \
         curl \
         nano \
@@ -47,9 +48,8 @@ gnome() {
         low-memory-monitor \
         rygel-playbin \
         rygel-tracker \
-        
-        
-        
+                
+}
 
 apps() {
     sudo apt install -y \
@@ -58,13 +58,16 @@ apps() {
         
 }
 
-base() {
-    sudo apt install -y \
-        git \
-}
+echo "Updating package lists..."
+sudo apt update
 
-if [[ $(uname) == 'Linux' ]]; then
-    if [ "$(/bin/grep ^ID= /etc/os-release)" = "ID=debian" ]; then
-        "$@" && echo
-    fi
-fi
+echo "Upgrading existing packages..."
+sudo apt upgrade -y
+
+echo "Installing specified applications..."
+sudo apt install -y "${PACKAGES[@]}"
+
+echo "Cleaning up unused dependencies..."
+sudo apt autoremove -y
+
+echo "All done!"
