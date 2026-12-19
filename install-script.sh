@@ -1,8 +1,13 @@
-#!/bin/bash
-LOGFILE="/var/log/install-script.log"
+#!/usr/bin/env bash
 
-echo "=== Install started at $(date) ===" >> "$LOGFILE"
-export DEBIAN_FRONTEND=noninteractive
+LOG_FILE="/var/log/install-script.log"
+
+# Redirect stdout (1) and stderr (2) to tee, appending (-a) to the log file
+exec > >(tee -a "$LOG_FILE") 2>&1
+
+echo "Starting script..."
+ls /non_existent_folder  # Errors will also be captured in the log
+echo "Script finished."
 
 echo "Debian13 Custom Script"
 
