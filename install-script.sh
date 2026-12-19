@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-LOG_FILE="/var/log/my_script.log"
+LOG_FILE="/var/log/install-script.log"
 
 log() {
     local level="$1"
