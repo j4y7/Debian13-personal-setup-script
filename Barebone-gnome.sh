@@ -8,7 +8,6 @@ gnome() {
         mutter \
         gnome-session \
         nautilus \
-        git \
         wget \
         curl \
         nano \
