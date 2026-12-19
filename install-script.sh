@@ -1,16 +1,4 @@
 #!/usr/bin/env bash
-LOG_FILE="/var/log/install-script.log"
-
-log() {
-    local level="$1"
-    shift
-    local message="$*"
-    local timestamp
-    timestamp=$(date +"%Y-%m-%d %H:%M:%S")
-    
-    # Print to console and append to log file
-    echo "[$timestamp] [$level] $message" | tee -a "$LOG_FILE"
-}
 
 echo "Debian13 Custom Script"
 
