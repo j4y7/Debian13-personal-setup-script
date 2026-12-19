@@ -239,8 +239,6 @@ sudo apt install -t trixie-backports mesa-vulkan-drivers libglx-mesa0 libgl1-mes
 sudo apt install -t trixie-backports mesa-opencl-icd mesa-va-drivers mesa-vdpau-drivers
 sudo apt install -t trixie-backports linux-image-amd64
 
-echo "=== Setup done at $(date) ===" >> "$LOGFILE"
-
 echo "Done..."
 
 sleep 4
@@ -263,3 +261,4 @@ sleep 3
 
 sudo reboot
 
+echo "=== Setup done at $(date) ===" >> "$LOGFILE"
