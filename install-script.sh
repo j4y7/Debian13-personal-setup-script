@@ -185,8 +185,6 @@ echo "Adding Earlyoom for Memory Management..."
 
 sleep 2
 
-export DEBIAN_FRONTEND=noninteractive
-
 sudo apt install earlyoom
 
 sleep 2
@@ -209,7 +207,75 @@ sudo apt  install printer-driver-gutenprint
 
 sleep 3
 
-echo "Done.."
+echo "Adding Flatpak..."
+
+sudo apt install flatpak
+
+echo "..."
 
 sleep 3
+
+echo "Adding flathub Repo"
+
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+echo "..."
+
+echo "Done..."
+
+sleep 3
+
+echo "Installing latest Chrome Browser"
+
+sleep 3
+
+echo "fetching additional files..."
+
+sudo apt install wget -y
+
+echo "fetching the latest chrome browser..."
+
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+
+echo "..."
+
+sleep3
+
+echo "..."
+
+sleep 2
+
+echo "Installing Chrome"
+
+sudo apt install ./google-chrome-stable_current_amd64.deb
+
+echo "Done..."
+
+echo "Installing kernel and drivers from backports"
+
+sudo apt install -t trixie-backports mesa-vulkan-drivers libglx-mesa0 libgl1-mesa-dri
+sudo apt install -t trixie-backports mesa-opencl-icd mesa-va-drivers mesa-vdpau-drivers
+sudo apt install -t trixie-backports linux-image-amd64
+
+echo "Done..."
+
+sleep 4
+
+echo "Rebooting system to apply changes..."
+
+sleep 4
+
+echo "3"
+
+sleep 3
+
+echo "2"
+
+sleep 2
+
+echo "1"
+
+sleep 3
+
+sudo reboot
 
