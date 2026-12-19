@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
+LOG_FILE="/var/log/my_script.log"
 
-LOG_FILE="/var/log/install-script.log"
-
-# Redirect stdout (1) and stderr (2) to tee, appending (-a) to the log file
-exec > >(tee -a "$LOG_FILE") 2>&1
-
-echo "Starting script..."
-ls /non_existent_folder  # Errors will also be captured in the log
-echo "Script finished."
+log() {
+    local level="$1"
+    shift
+    local message="$*"
+    local timestamp
+    timestamp=$(date +"%Y-%m-%d %H:%M:%S")
+    
+    # Print to console and append to log file
+    echo "[$timestamp] [$level] $message" | tee -a "$LOG_FILE"
+}
 
 echo "Debian13 Custom Script"
 
